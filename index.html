@@ -135,6 +135,66 @@ tr:hover td { background: #fafaf8; }
 .region-地方 { background: #EDF7ED; color: #2E6B2E; border-color: #85C785; }
 
 .loading { text-align: center; padding: 2rem; color: #999; font-size: 13px; }
+
+/* 視認性の改善 */
+body { background:#f4f4f4; color:#111; }
+.filter-label { font-size:15px; color:#222; font-weight:700; }
+.club-btn { font-size:15px; padding:5px 12px; border-color:#999; color:#111; }
+.year-btn { font-size:15px; border-color:#999; color:#111; }
+.year-btn .age { font-size:13px; opacity:1; }
+.club-btn.active, .year-btn.active { color:#fff; font-weight:700; }
+.search-btn { font-size:17px; }
+.ad-banner { height:60px; }
+.search-panel, .table-wrap, .ad-banner { max-width:1100px; margin-left:auto; margin-right:auto; }
+table { font-size:16px; }
+th { font-size:14px; color:#222; font-weight:700; background:#e9e9e9; padding:8px; }
+th .sort-arrow { font-size:12px; opacity:.6; }
+td { padding:6px 8px; white-space:nowrap; color:#111; border-bottom:1px solid #ddd; }
+td.sire { color:#333 !important; }
+tbody tr:nth-child(even) td { background:#f7f7f7; }
+tbody tr:hover td { background:#fff6d6; }
+.no-col { font-size:14px; color:#555; }
+.region-tag { font-size:14px; }
+.gender-col { font-weight:700; }
+.grade-badge { width:30px; height:30px; line-height:30px; border-radius:6px; font-size:18px; font-weight:700; }
+/* 評価の文字はすべて黒 */
+.grade-S { background:#f2c94c; color:#111; }
+.grade-A { background:#f8bbd0; color:#111; }
+.grade-B { background:#ff9a94; color:#111; }
+.grade-C { background:#ffbd80; color:#111; }
+.grade-D { background:#ffe766; color:#111; }
+.grade-E { background:#b5df85; color:#111; }
+.grade-F { background:#a8d4ff; color:#111; }
+.score-num { font-size:15px !important; color:#333 !important; }
+@media (max-width:700px) {
+  .site-header { padding:1rem; }
+  .search-panel, .table-wrap, .ad-banner { margin-left:8px; margin-right:8px; }
+}
+
+/* 凝縮表示 */
+.site-header { padding:.5rem 1rem; }
+.site-title { font-size:20px; }
+.ad-banner { height:40px; margin-top:8px; margin-bottom:8px; }
+.search-panel { padding:8px 10px; margin-bottom:8px; border-radius:4px; }
+.filter-section { margin-bottom:6px; }
+.club-grid, .year-grid { gap:3px; }
+.club-btn, .year-btn { font-size:14px; padding:2px 8px; border-radius:4px; }
+.year-btn .age { display:inline; }
+.search-btn { margin-top:4px; padding:4px 36px; font-size:15px; }
+.table-wrap { max-width:760px; border-radius:0; border:0; }
+table { font-size:14px; line-height:1.3; }
+th, td { border:1px solid #999; padding:2px 5px; }
+th { background:#e0f4fa; text-align:center; }
+td { white-space:normal; }
+.c { text-align:center; white-space:nowrap; }
+.r { text-align:right; }
+.name { color:#06548c; }
+.sub { color:#333; }
+.sk { cursor:pointer; white-space:nowrap; }
+.sk.sorted .sort-arrow { opacity:1; color:#B85C38; }
+.grade-badge { width:22px; height:22px; line-height:22px; font-size:15px; border-radius:3px; }
+.region-tag { font-size:12px; padding:0 4px; border-radius:3px; }
+@media (max-width:500px) { .table-wrap { margin-left:2px; margin-right:2px; } table { font-size:13px; } th,td { padding:2px 3px; } }
 </style>
 </head>
 <body>
@@ -159,22 +219,9 @@ tr:hover td { background: #fafaf8; }
 
 <div class="table-wrap">
   <table>
-    <thead>
-      <tr>
-        <th class="no-col">No.</th>
-        <th onclick="sortTable(this,'dam')">母名 <span class="sort-arrow">↕</span></th>
-        <th onclick="sortTable(this,'sire_name')">父名 <span class="sort-arrow">↕</span></th>
-        <th class="gender-col">性別</th>
-        <th class="price-col" onclick="sortTable(this,'price_per_share')">募集額(万) <span class="sort-arrow">↕</span></th>
-        <th class="region-col">所属</th>
-        <th onclick="sortTable(this,'stable_name')">厩舎 <span class="sort-arrow">↕</span></th>
-        <th class="score-col" onclick="sortTable(this,'grade')">評価 <span class="sort-arrow">↕</span></th>
-        <th></th>
-        <th class="result-col" onclick="sortTable(this,'result')">結果 <span class="sort-arrow">↕</span></th>
-      </tr>
-    </thead>
+    <thead><tr><th>No.</th><th><span class="sk" onclick="sortTable(this,'dam')">母名<span class="sort-arrow">↕</span></span><br><span class="sk" onclick="sortTable(this,'sire_name')">父名<span class="sort-arrow">↕</span></span></th><th>性別<br>所属</th><th><span class="sk" onclick="sortTable(this,'price_per_share')">募集額<span class="sort-arrow">↕</span></span><br>(万)</th><th><span class="sk" onclick="sortTable(this,'stable_name')">厩舎<span class="sort-arrow">↕</span></span></th><th><span class="sk" onclick="sortTable(this,'grade')">評価<span class="sort-arrow">↕</span></span><br>(点)</th><th><span class="sk" onclick="sortTable(this,'result')">結果<span class="sort-arrow">↕</span></span></th></tr></thead>
     <tbody id="tableBody">
-      <tr><td colspan="10" class="loading">クラブと世代を選択して検索してください</td></tr>
+      <tr><td colspan="7" class="loading">クラブと世代を選択して検索してください</td></tr>
     </tbody>
   </table>
 </div>
@@ -235,7 +282,7 @@ async function doSearch() {
     alert('クラブと世代を選択してください');
     return;
   }
-  document.getElementById('tableBody').innerHTML = '<tr><td colspan="10" class="loading">読み込み中...</td></tr>';
+  document.getElementById('tableBody').innerHTML = '<tr><td colspan="7" class="loading">読み込み中...</td></tr>';
 
   const url = SUPABASE_URL + '/rest/v1/horses'
     + '?select=number,dam,sire_id,gender,total_price,shares,stable_id,score,grade,result'
@@ -277,26 +324,23 @@ function gradeClass(g) {
 function renderTable() {
   const tbody = document.getElementById('tableBody');
   if (tableData.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="10" class="loading">該当するデータがありません</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="loading">該当するデータがありません</td></tr>';
     return;
   }
   tbody.innerHTML = tableData.map(h => '<tr>' +
-    '<td class="no-col">' + h.number + '</td>' +
-    '<td>' + h.dam + '</td>' +
-    '<td style="color:#666">' + h.sire_name + '</td>' +
-    '<td class="gender-col gender-' + h.gender + '">' + h.gender + '</td>' +
-    '<td class="price-col">' + h.price_per_share.toFixed(1) + '</td>' +
-    '<td class="region-col"><span class="region-tag region-' + h.location + '">' + h.location + '</span></td>' +
+    '<td class="c">' + h.number + '</td>' +
+    '<td class="name">' + h.dam + '<br><span class="sub">' + h.sire_name + '</span></td>' +
+    '<td class="c"><b class="gender-' + h.gender + '">' + h.gender + '</b><br><span class="region-tag region-' + h.location + '">' + h.location + '</span></td>' +
+    '<td class="r">' + h.price_per_share.toFixed(1) + '</td>' +
     '<td>' + h.stable_name + '</td>' +
-    '<td class="score-col"><span class="grade-badge ' + gradeClass(h.grade) + '">' + (h.grade || '-') + '</span></td>' +
-    '<td class="score-col" style="color:#999;font-size:12px;">(' + (h.score || '-') + ')</td>' +
-    '<td class="result-col">' + (h.result ? '<span class="grade-badge ' + gradeClass(h.result) + '">' + h.result + '</span>' : '<span style="color:#ccc;font-size:11px;">-</span>') + '</td>' +
+    '<td class="c"><span class="grade-badge ' + gradeClass(h.grade) + '">' + (h.grade || '-') + '</span> (' + (h.score || '-') + ')</td>' +
+    '<td class="c">' + (h.result ? '<span class="grade-badge ' + gradeClass(h.result) + '">' + h.result + '</span>' : '-') + '</td>' +
     '</tr>'
   ).join('');
 }
 
 function sortTable(thEl, col) {
-  document.querySelectorAll('th').forEach(th => {
+  document.querySelectorAll('.sk').forEach(th => {
     th.classList.remove('sorted');
     const arr = th.querySelector('.sort-arrow');
     if (arr) arr.textContent = '↕';
